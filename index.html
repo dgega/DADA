@@ -1,11 +1,345 @@
-<<!DOCTYPE html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <title>My second commit</title>
-  </head>
-  <body>
-    <h1> I AM LEARNING GITHUB FOR REAL<h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AirShare - Extra KG Flight Sharing</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-plane"></i>
+                <span>AirShare</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#marketplace" class="nav-link">Marketplace</a>
+                <a href="#my-trips" class="nav-link">My Trips</a>
+                <a href="#profile" class="nav-link">Profile</a>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
 
-  </body>
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Share Your Extra Luggage Space</h1>
+                <p class="hero-subtitle">Connect with travelers who have unused luggage allowance and earn money from your extra kg</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" id="listFlightBtn">
+                        <i class="fas fa-plus"></i>
+                        List My Flight
+                    </button>
+                    <button class="btn btn-secondary" id="findSpaceBtn">
+                        <i class="fas fa-search"></i>
+                        Find Extra Space
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-plane-departure"></i>
+            </div>
+        </section>
+
+        <!-- User Role Selection -->
+        <section class="role-selection" id="roleSelection">
+            <div class="container">
+                <h2>Choose Your Role</h2>
+                <div class="role-cards">
+                    <div class="role-card" data-role="traveler">
+                        <div class="role-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Traveler</h3>
+                        <p>List your extra luggage space and earn money from unused allowance</p>
+                        <button class="btn btn-outline">Select as Traveler</button>
+                    </div>
+                    <div class="role-card" data-role="agent">
+                        <div class="role-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <h3>Agent/Shipper</h3>
+                        <p>Find travelers with extra space for your urgent shipments</p>
+                        <button class="btn btn-outline">Select as Agent</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marketplace Section -->
+        <section id="marketplace" class="marketplace-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Available Flights</h2>
+                    <div class="search-filters">
+                        <div class="filter-group">
+                            <input type="text" id="searchDestination" placeholder="Search destination...">
+                            <input type="date" id="searchDate">
+                            <select id="searchAirline">
+                                <option value="">All Airlines</option>
+                                <option value="emirates">Emirates</option>
+                                <option value="qatar">Qatar Airways</option>
+                                <option value="etihad">Etihad</option>
+                                <option value="singapore">Singapore Airlines</option>
+                            </select>
+                            <button class="btn btn-primary" id="searchBtn">Search</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="flights-grid" id="flightsGrid">
+                    <!-- Flight cards will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Flight Listing Modal -->
+        <div class="modal" id="flightModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>List Your Flight</h3>
+                    <span class="close" id="closeModal">&times;</span>
+                </div>
+                <form id="flightForm" class="flight-form">
+                    <div class="form-group">
+                        <label for="airline">Airline</label>
+                        <select id="airline" required>
+                            <option value="">Select Airline</option>
+                            <option value="emirates">Emirates</option>
+                            <option value="qatar">Qatar Airways</option>
+                            <option value="etihad">Etihad</option>
+                            <option value="singapore">Singapore Airlines</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="flightNumber">Flight Number</label>
+                        <input type="text" id="flightNumber" placeholder="e.g., EK308" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="departure">Departure City</label>
+                        <input type="text" id="departure" placeholder="e.g., Shanghai" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="destination">Destination</label>
+                        <input type="text" id="destination" placeholder="e.g., Dubai" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="departureDate">Departure Date</label>
+                        <input type="datetime-local" id="departureDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="extraKg">Extra KG Available</label>
+                        <input type="number" id="extraKg" placeholder="e.g., 12" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pricePerKg">Price per KG (USD)</label>
+                        <input type="number" id="pricePerKg" placeholder="e.g., 5" min="1" step="0.1" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelFlight">Cancel</button>
+                        <button type="submit" class="btn btn-primary">List Flight</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Booking Modal -->
+        <div class="modal" id="bookingModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Book Extra Space</h3>
+                    <span class="close" id="closeBookingModal">&times;</span>
+                </div>
+                <div class="booking-details">
+                    <div class="flight-info">
+                        <h4 id="bookingFlightNumber"></h4>
+                        <p id="bookingRoute"></p>
+                        <p id="bookingDate"></p>
+                    </div>
+                    <form id="bookingForm">
+                        <div class="form-group">
+                            <label for="requestedKg">KG Needed</label>
+                            <input type="number" id="requestedKg" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemDescription">Item Description</label>
+                            <textarea id="itemDescription" placeholder="Describe what you're shipping..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="deliveryAddress">Delivery Address</label>
+                            <textarea id="deliveryAddress" placeholder="Where should the traveler deliver the item?" required></textarea>
+                        </div>
+                        <div class="price-summary">
+                            <div class="price-item">
+                                <span>KG Requested:</span>
+                                <span id="priceKg"></span>
+                            </div>
+                            <div class="price-item">
+                                <span>Price per KG:</span>
+                                <span id="pricePerKgDisplay"></span>
+                            </div>
+                            <div class="price-item total">
+                                <span>Total:</span>
+                                <span id="totalPrice"></span>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="cancelBooking">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Book & Pay</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Trips Section -->
+        <section id="my-trips" class="trips-section">
+            <div class="container">
+                <h2>My Trips & Bookings</h2>
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="my-flights">My Flights</button>
+                    <button class="tab-btn" data-tab="my-bookings">My Bookings</button>
+                </div>
+                <div class="tab-content">
+                    <div class="tab-panel active" id="my-flights">
+                        <div class="trips-list" id="myFlightsList">
+                            <!-- My flights will be populated here -->
+                        </div>
+                    </div>
+                    <div class="tab-panel" id="my-bookings">
+                        <div class="trips-list" id="myBookingsList">
+                            <!-- My bookings will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="profile-section">
+            <div class="container">
+                <h2>Profile</h2>
+                <div class="profile-content">
+                    <div class="profile-info">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="profile-details">
+                            <h3 id="userName">John Doe</h3>
+                            <p id="userRole">Traveler</p>
+                            <p id="userEmail">john@example.com</p>
+                        </div>
+                    </div>
+                    <div class="profile-stats">
+                        <div class="stat-card">
+                            <h4>Total Earnings</h4>
+                            <p class="stat-value" id="totalEarnings">$0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Successful Trips</h4>
+                            <p class="stat-value" id="successfulTrips">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Rating</h4>
+                            <p class="stat-value">5.0 ⭐</p>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn btn-outline" id="adminBtn" style="display: none;">
+                            <i class="fas fa-cog"></i>
+                            Admin Dashboard
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard -->
+        <section id="admin" class="admin-section" style="display: none;">
+            <div class="container">
+                <h2>Admin Dashboard</h2>
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <h4>Total Users</h4>
+                        <p class="stat-value" id="totalUsers">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Active Flights</h4>
+                        <p class="stat-value" id="activeFlights">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Total Bookings</h4>
+                        <p class="stat-value" id="totalBookings">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Platform Revenue</h4>
+                        <p class="stat-value" id="platformRevenue">$0</p>
+                    </div>
+                </div>
+                <div class="admin-tables">
+                    <div class="table-container">
+                        <h3>Recent Bookings</h3>
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Agent</th>
+                                    <th>Traveler</th>
+                                    <th>Flight</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminBookingsTable">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chat Modal -->
+        <div class="modal" id="chatModal">
+            <div class="modal-content chat-modal">
+                <div class="modal-header">
+                    <h3>Chat with <span id="chatPartnerName"></span></h3>
+                    <span class="close" id="closeChatModal">&times;</span>
+                </div>
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- Messages will be populated here -->
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="chatInput" placeholder="Type your message...">
+                        <button id="sendMessageBtn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 AirShare. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="feature-b.js"></script>
+</body>
 </html>
