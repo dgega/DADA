@@ -1,11 +1,437 @@
-<<!DOCTYPE html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <title>My second commit</title>
-  </head>
-  <body>
-    <h1> I AM LEARNING GITHUB FOR REAL<h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AirShare - Flight Luggage Sharing Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-plane"></i>
+                <span>AirShare</span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#dashboard" class="nav-link">Dashboard</a>
+                <button class="nav-btn" id="login-btn">Login</button>
+                <button class="nav-btn primary" id="signup-btn">Sign Up</button>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
 
-  </body>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Share Your Extra Luggage Allowance</h1>
+                <p>Connect travelers with unused luggage capacity to agents who need urgent shipping. Safe, secure, and profitable.</p>
+                <div class="hero-buttons">
+                    <button class="btn primary" id="get-started-btn">Get Started</button>
+                    <button class="btn secondary" id="learn-more-btn">Learn More</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-luggage-cart"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2>How AirShare Works</h2>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>1. Register & Verify</h3>
+                    <p>Create your account and verify your identity for secure transactions</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-plane-departure"></i>
+                    </div>
+                    <h3>2. List or Search Flights</h3>
+                    <p>Travelers list extra luggage capacity, agents search for available flights</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>3. Match & Pay</h3>
+                    <p>Get matched with the perfect partner and secure payment through escrow</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>4. Complete & Earn</h3>
+                    <p>Complete the transaction and earn money or ship your items safely</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Type Selection Modal -->
+    <div id="user-type-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Choose Your Role</h2>
+            <div class="user-types">
+                <div class="user-type" data-type="traveler">
+                    <i class="fas fa-suitcase"></i>
+                    <h3>Traveler</h3>
+                    <p>I have extra luggage allowance to share</p>
+                    <ul>
+                        <li>List your flights</li>
+                        <li>Set your price per kg</li>
+                        <li>Earn money from unused capacity</li>
+                    </ul>
+                </div>
+                <div class="user-type" data-type="agent">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h3>Agent/Shipper</h3>
+                    <p>I need to ship items urgently</p>
+                    <ul>
+                        <li>Search available flights</li>
+                        <li>Book luggage capacity</li>
+                        <li>Ship items quickly and securely</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Login to AirShare</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn primary full-width">Login</button>
+            </form>
+            <p class="text-center">Don't have an account? <a href="#" id="switch-to-signup">Sign up</a></p>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div id="signup-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Create Account</h2>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-phone">Phone Number</label>
+                    <input type="tel" id="signup-phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="user-type">I am a:</label>
+                    <select id="user-type" required>
+                        <option value="">Select your role</option>
+                        <option value="traveler">Traveler (Share luggage allowance)</option>
+                        <option value="agent">Agent/Shipper (Need shipping capacity)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn primary full-width">Create Account</button>
+            </form>
+            <p class="text-center">Already have an account? <a href="#" id="switch-to-login">Login</a></p>
+        </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="dashboard hidden">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2 id="dashboard-title">Dashboard</h2>
+                <div class="user-info">
+                    <span id="user-name">Welcome, User</span>
+                    <button class="btn secondary" id="logout-btn">Logout</button>
+                </div>
+            </div>
+
+            <!-- Traveler Dashboard -->
+            <div id="traveler-dashboard" class="dashboard-content hidden">
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <h3>Active Listings</h3>
+                        <span class="stat-number" id="active-listings">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Earnings</h3>
+                        <span class="stat-number" id="total-earnings">$0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Completed Trips</h3>
+                        <span class="stat-number" id="completed-trips">0</span>
+                    </div>
+                </div>
+
+                <div class="dashboard-actions">
+                    <button class="btn primary" id="add-flight-btn">
+                        <i class="fas fa-plus"></i> Add Flight
+                    </button>
+                </div>
+
+                <div class="flights-list">
+                    <h3>Your Flight Listings</h3>
+                    <div id="traveler-flights" class="flights-grid">
+                        <!-- Flight listings will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agent Dashboard -->
+            <div id="agent-dashboard" class="dashboard-content hidden">
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <h3>Active Bookings</h3>
+                        <span class="stat-number" id="active-bookings">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Spent</h3>
+                        <span class="stat-number" id="total-spent">$0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Successful Shipments</h3>
+                        <span class="stat-number" id="successful-shipments">0</span>
+                    </div>
+                </div>
+
+                <div class="search-section">
+                    <h3>Search Available Flights</h3>
+                    <div class="search-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="search-from">From</label>
+                                <input type="text" id="search-from" placeholder="Departure city">
+                            </div>
+                            <div class="form-group">
+                                <label for="search-to">To</label>
+                                <input type="text" id="search-to" placeholder="Destination city">
+                            </div>
+                            <div class="form-group">
+                                <label for="search-date">Date</label>
+                                <input type="date" id="search-date">
+                            </div>
+                            <div class="form-group">
+                                <label for="search-kg">Min KG Needed</label>
+                                <input type="number" id="search-kg" placeholder="0" min="1">
+                            </div>
+                        </div>
+                        <button class="btn primary" id="search-flights-btn">
+                            <i class="fas fa-search"></i> Search Flights
+                        </button>
+                    </div>
+                </div>
+
+                <div class="available-flights">
+                    <h3>Available Flights</h3>
+                    <div id="available-flights-list" class="flights-grid">
+                        <!-- Available flights will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Flight Modal -->
+    <div id="add-flight-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add Your Flight</h2>
+            <form id="add-flight-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="flight-number">Flight Number</label>
+                        <input type="text" id="flight-number" placeholder="e.g., EK308" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="airline">Airline</label>
+                        <input type="text" id="airline" placeholder="e.g., Emirates" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="departure-city">From</label>
+                        <input type="text" id="departure-city" placeholder="Departure city" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="arrival-city">To</label>
+                        <input type="text" id="arrival-city" placeholder="Destination city" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="departure-date">Departure Date</label>
+                        <input type="date" id="departure-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="departure-time">Departure Time</label>
+                        <input type="time" id="departure-time" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="extra-kg">Extra KG Available</label>
+                        <input type="number" id="extra-kg" placeholder="0" min="1" max="50" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="price-per-kg">Price per KG ($)</label>
+                        <input type="number" id="price-per-kg" placeholder="0.00" min="0.01" step="0.01" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="flight-notes">Additional Notes</label>
+                    <textarea id="flight-notes" placeholder="Any special instructions or requirements..."></textarea>
+                </div>
+                <button type="submit" class="btn primary full-width">List Flight</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Book Luggage Capacity</h2>
+            <div id="booking-details">
+                <!-- Booking details will be populated here -->
+            </div>
+            <form id="booking-form">
+                <div class="form-group">
+                    <label for="kg-needed">KG Needed</label>
+                    <input type="number" id="kg-needed" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="item-description">Item Description</label>
+                    <textarea id="item-description" placeholder="Describe what you're shipping..." required></textarea>
+                </div>
+                <div class="booking-summary">
+                    <div class="summary-row">
+                        <span>Price per KG:</span>
+                        <span id="summary-price-per-kg">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>KG Needed:</span>
+                        <span id="summary-kg">0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="summary-subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Service Fee (7%):</span>
+                        <span id="summary-fee">$0.00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="summary-total">$0.00</span>
+                    </div>
+                </div>
+                <button type="submit" class="btn primary full-width">Pay & Book</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard (Hidden by default) -->
+    <div id="admin-dashboard" class="dashboard hidden">
+        <div class="container">
+            <h2>Admin Dashboard</h2>
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <h3>Total Users</h3>
+                    <span class="stat-number" id="admin-total-users">0</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Active Transactions</h3>
+                    <span class="stat-number" id="admin-active-transactions">0</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Revenue</h3>
+                    <span class="stat-number" id="admin-total-revenue">$0</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Success Rate</h3>
+                    <span class="stat-number" id="admin-success-rate">0%</span>
+                </div>
+            </div>
+            <div class="admin-tables">
+                <div class="table-section">
+                    <h3>Recent Transactions</h3>
+                    <div id="admin-transactions" class="table-container">
+                        <!-- Transactions table will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AirShare</h3>
+                    <p>Connecting travelers and shippers worldwide</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#dashboard">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Safety Guidelines</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AirShare. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification System -->
+    <div id="notification-container"></div>
+
+    <script src="feature-b.js"></script>
+</body>
 </html>
