@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traveler Dashboard - AirShare</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-plane"></i>
+                <span>AirShare</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="#my-flights" class="nav-link active">My Flights</a>
+                <a href="#earnings" class="nav-link">Earnings</a>
+                <a href="#messages" class="nav-link">Messages</a>
+                <div class="nav-auth">
+                    <div class="user-info">
+                        <span>Welcome, Traveler</span>
+                        <button class="btn btn-outline" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <section class="dashboard-header">
+        <div class="container">
+            <div class="dashboard-title">
+                <h1>Traveler Dashboard</h1>
+                <p>Manage your flight listings and track your earnings</p>
+            </div>
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalFlights">0</h3>
+                        <p>Active Listings</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalEarnings">$0</h3>
+                        <p>Total Earnings</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalBookings">0</h3>
+                        <p>Completed Bookings</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Flights Section -->
+    <section id="my-flights" class="dashboard-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>My Flight Listings</h2>
+                <button class="btn btn-primary" onclick="showListFlightModal()">
+                    <i class="fas fa-plus"></i>
+                    List New Flight
+                </button>
+            </div>
+            <div class="flights-list" id="myFlightsList">
+                <!-- Flight listings will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Earnings Section -->
+    <section id="earnings" class="dashboard-section">
+        <div class="container">
+            <h2>Earnings Overview</h2>
+            <div class="earnings-chart">
+                <canvas id="earningsChart" width="400" height="200"></canvas>
+            </div>
+            <div class="earnings-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Flight</th>
+                            <th>Weight (kg)</th>
+                            <th>Rate</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="earningsTableBody">
+                        <!-- Earnings data will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Messages Section -->
+    <section id="messages" class="dashboard-section">
+        <div class="container">
+            <h2>Messages</h2>
+            <div class="messages-container">
+                <div class="message-thread">
+                    <div class="message-header">
+                        <div class="message-sender">
+                            <i class="fas fa-user"></i>
+                            <span>Agent: John Smith</span>
+                        </div>
+                        <div class="message-time">2 hours ago</div>
+                    </div>
+                    <div class="message-content">
+                        <p>Hi! I'm interested in booking 8kg on your Emirates flight to Dubai. Is it still available?</p>
+                    </div>
+                    <div class="message-actions">
+                        <button class="btn btn-primary btn-sm">Accept</button>
+                        <button class="btn btn-outline btn-sm">Decline</button>
+                        <button class="btn btn-outline btn-sm">Reply</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- List Flight Modal -->
+    <div id="listFlightModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>List Your Flight</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="listFlightForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="airline">Airline</label>
+                            <input type="text" id="airline" placeholder="e.g., Emirates" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="flightNumber">Flight Number</label>
+                            <input type="text" id="flightNumber" placeholder="e.g., EK308" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="departure">Departure City</label>
+                            <input type="text" id="departure" placeholder="e.g., Shanghai" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="destination">Destination City</label>
+                            <input type="text" id="destination" placeholder="e.g., Dubai" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="flightDate">Flight Date</label>
+                            <input type="date" id="flightDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="flightTime">Departure Time</label>
+                            <input type="time" id="flightTime" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="availableWeight">Available Weight (kg)</label>
+                            <input type="number" id="availableWeight" placeholder="e.g., 12" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pricePerKg">Price per KG ($)</label>
+                            <input type="number" id="pricePerKg" placeholder="e.g., 5" step="0.01" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">List Flight</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="traveler-dashboard.js"></script>
+</body>
+</html>

@@ -1,11 +1,348 @@
-<<!DOCTYPE html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <title>My second commit</title>
-  </head>
-  <body>
-    <h1> I AM LEARNING GITHUB FOR REAL<h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AirShare - Extra KG Flight Sharing</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-plane"></i>
+                <span>AirShare</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#marketplace" class="nav-link">Marketplace</a>
+                <a href="#how-it-works" class="nav-link">How it Works</a>
+                <a href="#about" class="nav-link">About</a>
+                <div class="nav-auth">
+                    <button class="btn btn-outline" id="loginBtn">Login</button>
+                    <button class="btn btn-primary" id="signupBtn">Sign Up</button>
+                </div>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
 
-  </body>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Share Your Extra Luggage Space</h1>
+                <p class="hero-subtitle">Connect with travelers who have unused luggage allowance and earn money from your extra kg capacity</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-large" id="listFlightBtn">
+                        <i class="fas fa-plus"></i>
+                        List Your Flight
+                    </button>
+                    <button class="btn btn-outline btn-large" id="findFlightBtn">
+                        <i class="fas fa-search"></i>
+                        Find Available Flights
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-card">
+                    <div class="flight-card">
+                        <div class="flight-header">
+                            <div class="airline-logo">EK</div>
+                            <div class="flight-info">
+                                <h3>Emirates EK308</h3>
+                                <p>Shanghai → Dubai</p>
+                            </div>
+                        </div>
+                        <div class="flight-details">
+                            <div class="detail">
+                                <i class="fas fa-calendar"></i>
+                                <span>Oct 24, 2025</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-clock"></i>
+                                <span>18:00</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-weight-hanging"></i>
+                                <span>12kg available</span>
+                            </div>
+                            <div class="detail price">
+                                <i class="fas fa-dollar-sign"></i>
+                                <span>$5/kg</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How AirShare Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>1. Register & Verify</h3>
+                    <p>Create your account and verify your identity for secure transactions</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3>2. List or Search</h3>
+                    <p>Travelers list their extra kg capacity, agents search for available flights</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>3. Connect & Pay</h3>
+                    <p>Agents request capacity, pay through secure escrow system</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>4. Complete & Earn</h3>
+                    <p>Traveler confirms delivery, gets paid minus small service fee</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marketplace Section -->
+    <section id="marketplace" class="marketplace">
+        <div class="container">
+            <h2 class="section-title">Available Flights</h2>
+            <div class="search-filters">
+                <div class="filter-group">
+                    <label>Destination</label>
+                    <select id="destinationFilter">
+                        <option value="">All Destinations</option>
+                        <option value="dubai">Dubai</option>
+                        <option value="london">London</option>
+                        <option value="new-york">New York</option>
+                        <option value="singapore">Singapore</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Date</label>
+                    <input type="date" id="dateFilter">
+                </div>
+                <div class="filter-group">
+                    <label>Weight (kg)</label>
+                    <input type="number" id="weightFilter" placeholder="Min weight">
+                </div>
+                <button class="btn btn-primary" id="searchBtn">Search</button>
+            </div>
+            <div class="flights-grid" id="flightsGrid">
+                <!-- Flight cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose AirShare?</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure Escrow</h3>
+                    <p>Your payments are protected with our secure escrow system until delivery confirmation</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Real-time Tracking</h3>
+                    <p>Track your shipments in real-time with flight status updates and notifications</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Direct Communication</h3>
+                    <p>Chat directly with travelers or agents for seamless coordination</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Verified Users</h3>
+                    <p>All users are verified with ID confirmation for safe and reliable transactions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-plane"></i>
+                        <span>AirShare</span>
+                    </div>
+                    <p>Connecting travelers with extra luggage space to those who need it most.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#marketplace">Marketplace</a></li>
+                        <li><a href="#how-it-works">How it Works</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AirShare. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Login to AirShare</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Login</button>
+                </form>
+                <p class="modal-footer-text">Don't have an account? <a href="#" id="showSignup">Sign up here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Join AirShare</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="signupForm">
+                    <div class="form-group">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" id="signupName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email</label>
+                        <input type="email" id="signupEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userType">I am a:</label>
+                        <select id="userType" required>
+                            <option value="">Select type</option>
+                            <option value="traveler">Traveler</option>
+                            <option value="agent">Agent/Shipper</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+                </form>
+                <p class="modal-footer-text">Already have an account? <a href="#" id="showLogin">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- List Flight Modal -->
+    <div id="listFlightModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>List Your Flight</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="listFlightForm">
+                    <div class="form-group">
+                        <label for="airline">Airline</label>
+                        <input type="text" id="airline" placeholder="e.g., Emirates" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="flightNumber">Flight Number</label>
+                        <input type="text" id="flightNumber" placeholder="e.g., EK308" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="departure">Departure City</label>
+                        <input type="text" id="departure" placeholder="e.g., Shanghai" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="destination">Destination City</label>
+                        <input type="text" id="destination" placeholder="e.g., Dubai" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="flightDate">Flight Date</label>
+                        <input type="date" id="flightDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="flightTime">Departure Time</label>
+                        <input type="time" id="flightTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="availableWeight">Available Weight (kg)</label>
+                        <input type="number" id="availableWeight" placeholder="e.g., 12" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pricePerKg">Price per KG ($)</label>
+                        <input type="number" id="pricePerKg" placeholder="e.g., 5" step="0.01" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">List Flight</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
 </html>
