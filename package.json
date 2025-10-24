@@ -1,0 +1,35 @@
+{
+  "name": "airshare-flight-sharing-app",
+  "version": "1.0.0",
+  "description": "A comprehensive flight luggage sharing platform connecting travelers with unused capacity to agents needing urgent shipping",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "serve": "python3 -m http.server 8080",
+    "dev": "python3 -m http.server 3000"
+  },
+  "keywords": [
+    "flight",
+    "luggage",
+    "sharing",
+    "travel",
+    "shipping",
+    "marketplace",
+    "web-app"
+  ],
+  "author": "AirShare Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/airshare/flight-sharing-app.git"
+  },
+  "bugs": {
+    "url": "https://github.com/airshare/flight-sharing-app/issues"
+  },
+  "homepage": "https://airshare.com",
+  "devDependencies": {},
+  "dependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
