@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Dashboard - AirShare</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-plane"></i>
+                <span>AirShare</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="#search-flights" class="nav-link active">Search Flights</a>
+                <a href="#my-bookings" class="nav-link">My Bookings</a>
+                <a href="#messages" class="nav-link">Messages</a>
+                <div class="nav-auth">
+                    <div class="user-info">
+                        <span>Welcome, Agent</span>
+                        <button class="btn btn-outline" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <section class="dashboard-header">
+        <div class="container">
+            <div class="dashboard-title">
+                <h1>Agent Dashboard</h1>
+                <p>Find available flights and manage your shipments</p>
+            </div>
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="availableFlights">0</h3>
+                        <p>Available Flights</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="activeShipments">0</h3>
+                        <p>Active Shipments</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="completedShipments">0</h3>
+                        <p>Completed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Flights Section -->
+    <section id="search-flights" class="dashboard-section">
+        <div class="container">
+            <h2>Search Available Flights</h2>
+            <div class="search-filters">
+                <div class="filter-group">
+                    <label>Destination</label>
+                    <select id="destinationFilter">
+                        <option value="">All Destinations</option>
+                        <option value="dubai">Dubai</option>
+                        <option value="london">London</option>
+                        <option value="new-york">New York</option>
+                        <option value="singapore">Singapore</option>
+                        <option value="frankfurt">Frankfurt</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Departure Date</label>
+                    <input type="date" id="dateFilter">
+                </div>
+                <div class="filter-group">
+                    <label>Weight Required (kg)</label>
+                    <input type="number" id="weightFilter" placeholder="Min weight">
+                </div>
+                <div class="filter-group">
+                    <label>Max Price per KG</label>
+                    <input type="number" id="priceFilter" placeholder="Max price">
+                </div>
+                <button class="btn btn-primary" id="searchBtn">Search</button>
+            </div>
+            <div class="flights-grid" id="flightsGrid">
+                <!-- Flight cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- My Bookings Section -->
+    <section id="my-bookings" class="dashboard-section">
+        <div class="container">
+            <h2>My Bookings</h2>
+            <div class="bookings-list" id="bookingsList">
+                <!-- Bookings will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Messages Section -->
+    <section id="messages" class="dashboard-section">
+        <div class="container">
+            <h2>Messages</h2>
+            <div class="messages-container">
+                <div class="message-thread">
+                    <div class="message-header">
+                        <div class="message-sender">
+                            <i class="fas fa-user"></i>
+                            <span>Traveler: Sarah Chen</span>
+                        </div>
+                        <div class="message-time">1 hour ago</div>
+                    </div>
+                    <div class="message-content">
+                        <p>Great! I can accommodate your 8kg shipment. Please provide the pickup details.</p>
+                    </div>
+                    <div class="message-actions">
+                        <button class="btn btn-primary btn-sm">Confirm Details</button>
+                        <button class="btn btn-outline btn-sm">Reply</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Request Booking</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="bookingForm">
+                    <div class="flight-summary" id="flightSummary">
+                        <!-- Flight details will be populated -->
+                    </div>
+                    <div class="form-group">
+                        <label for="shipmentWeight">Weight Required (kg)</label>
+                        <input type="number" id="shipmentWeight" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="shipmentDescription">Shipment Description</label>
+                        <textarea id="shipmentDescription" placeholder="Describe what you're shipping" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="pickupLocation">Pickup Location</label>
+                        <input type="text" id="pickupLocation" placeholder="Where should the traveler pick up?" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="deliveryLocation">Delivery Location</label>
+                        <input type="text" id="deliveryLocation" placeholder="Where should it be delivered?" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="specialInstructions">Special Instructions</label>
+                        <textarea id="specialInstructions" placeholder="Any special handling requirements?"></textarea>
+                    </div>
+                    <div class="booking-total">
+                        <div class="total-line">
+                            <span>Weight: <span id="bookingWeight">0</span>kg</span>
+                            <span>Rate: $<span id="bookingRate">0</span>/kg</span>
+                        </div>
+                        <div class="total-line">
+                            <span>Subtotal: $<span id="bookingSubtotal">0</span></span>
+                        </div>
+                        <div class="total-line service-fee">
+                            <span>Service Fee (5%): $<span id="serviceFee">0</span></span>
+                        </div>
+                        <div class="total-line total">
+                            <span>Total: $<span id="bookingTotal">0</span></span>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Request Booking</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="agent-dashboard.js"></script>
+</body>
+</html>
